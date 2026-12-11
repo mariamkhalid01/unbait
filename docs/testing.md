@@ -18,3 +18,7 @@ Tested on December 11, 2026 using Chrome for Testing 159 Headless Shell and live
 ## Installation smoke test
 
 After loading the unpacked extension in Chrome, open two YouTube tabs on different supported pages. Flip the popup switch in one tab, check both tabs update, then restart Chrome and check the setting persists. While signed in, check Home and Subscriptions, scroll for a second batch, and open a video using the keyboard. Play the video and check captions, volume, quality and fullscreen.
+
+## Watch Later in 0.1.1
+
+The signed-out Watch Later page contained no entries. To exercise the styling in Chromium Headless Shell, the browser harness used live public playlist markup and substituted the Watch Later playlist ID in one row on the playlist page and one row in the watch-page queue. Both rows hid the thumbnail and secondary metadata, retained keyboard focus and the playlist URL, and restored the thumbnail when disabled. Rendered row menu containers retained their display styles. Signed-in Watch Later and actual add, remove and reorder operations remain unverified.

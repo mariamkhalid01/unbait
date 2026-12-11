@@ -32,12 +32,17 @@
         .metadata-snippet-container-one-line, #expandable-metadata,
         yt-content-metadata-view-model, yt-avatar-view-model, yt-decorated-avatar-view-model,
         .yt-lockup-metadata-view-model__avatar, .ytLockupMetadataViewModelAvatar,
-        yt-badge-view-model, ytd-badge-supported-renderer, #badges, #menu,
-        .yt-lockup-metadata-view-model__menu-button, .ytLockupMetadataViewModelMenuButton,
+        yt-badge-view-model, ytd-badge-supported-renderer, #badges,
         .yt-lockup-metadata-view-model__metadata, .ytLockupMetadataViewModelMetadata, #buttons, #inline-preview-player,
         #mouseover-overlay, #interaction, #additional-metadata-line,
         ytd-video-meta-block, yt-touch-feedback-shape) {
       display: none !important;
+    }
+
+    &:not(yt-lockup-view-model:has(a:is([href*="&list=WL&"], [href$="&list=WL"]))) {
+      :is(#menu, .yt-lockup-metadata-view-model__menu-button, .ytLockupMetadataViewModelMenuButton) {
+        display: none !important;
+      }
     }
 
     :is(#dismissible, #details, .text-wrapper, .yt-lockup-view-model__metadata, .ytLockupViewModelMetadata,
@@ -83,6 +88,30 @@
   :is(ytd-rich-grid-media, ytd-video-renderer, ytd-grid-video-renderer,
       ytd-compact-video-renderer, yt-lockup-view-model:has(a[href*="/watch?"])) {
     margin-block: 0 !important;
+  }
+
+  /* Watch Later uses playlist-specific renderers. Leave ordering and menus native. */
+  :is(ytd-playlist-video-renderer, ytd-playlist-panel-video-renderer):has(
+      a:is(#video-title, #wc-endpoint):is([href*="&list=WL&"], [href$="&list=WL"])) {
+    :is(ytd-thumbnail, yt-thumbnail-view-model, #thumbnail-container,
+        ytd-channel-name, #byline, #metadata-line, #video-info, #badges,
+        ytd-badge-supported-renderer) {
+      display: none !important;
+    }
+
+    :is(#video-title, a#video-title > yt-formatted-string) {
+      color: var(--unbait-title-color, CanvasText) !important;
+      text-decoration: underline;
+      text-underline-offset: 0.19em;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+      -webkit-line-clamp: unset !important;
+    }
+
+    :is(a#video-title, a#wc-endpoint):focus-visible {
+      outline: 2px solid var(--yt-spec-call-to-action, Highlight);
+      outline-offset: -2px;
+    }
   }
 
   /* Shelves, previews and identifiable ad placements. Player ads and controls
