@@ -1,13 +1,13 @@
-const toggle = document.querySelector('#enabled');
+const defaults = { enabled: true, disableShorts: false };
+const changedKeys = new Set();
+const saved = { ...defaults };
+const toggles = Object.fromEntries(Object.keys(defaults).map(key => [key, document.getElementById(key)]));
 const status = document.querySelector('#status');
 document.querySelector('#version').textContent = chrome.runtime.getManifest().version;
 
-let saved = true;
-let receivedChange = false;
-
-function render(enabled) {
-  saved = enabled;
-  toggle.checked = enabled;
+function render(key, value) {
+  saved[key] = value;
+  toggles[key].checked = value;
 }
 
 function showError(message) {
@@ -16,25 +16,33 @@ function showError(message) {
 }
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local' || !changes.enabled) return;
-  receivedChange = true;
-  render(changes.enabled.newValue !== false);
-});
-
-chrome.storage.local.get({ enabled: true }).then(preferences => {
-  if (!receivedChange) render(preferences.enabled !== false);
-  toggle.disabled = false;
-}).catch(() => showError('Could not read your preference. Reopen the popup to retry.'));
-
-toggle.addEventListener('change', async () => {
-  status.hidden = true;
-  toggle.disabled = true;
-  try {
-    await chrome.storage.local.set({ enabled: toggle.checked });
-  } catch {
-    render(saved);
-    showError('Could not save your preference. Try again.');
-  } finally {
-    toggle.disabled = false;
+  if (area !== 'local') return;
+  for (const key of Object.keys(toggles)) {
+    if (!changes[key]) continue;
+    changedKeys.add(key);
+    render(key, changes[key].newValue ?? defaults[key]);
   }
 });
+
+chrome.storage.local.get(defaults).then(preferences => {
+  for (const [key, toggle] of Object.entries(toggles)) {
+    if (!changedKeys.has(key)) render(key, preferences[key]);
+    toggle.disabled = false;
+  }
+}).catch(() => showError('Could not read your preferences. Reopen the popup to retry.'));
+
+for (const [key, toggle] of Object.entries(toggles)) {
+  toggle.addEventListener('change', async () => {
+    status.hidden = true;
+    toggle.disabled = true;
+    const checked = toggle.checked;
+    try {
+      await chrome.storage.local.set({ [key]: checked });
+    } catch {
+      render(key, saved[key]);
+      showError('Could not save your preference. Try again.');
+    } finally {
+      toggle.disabled = false;
+    }
+  });
+}

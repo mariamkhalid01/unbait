@@ -114,15 +114,8 @@
     }
   }
 
-  /* Shelves, previews and identifiable ad placements. Player ads and controls
-     are outside these selectors. */
-  :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts],
-      ytd-rich-section-renderer:has(:is(yt-shorts-lockup-view-model, ytm-shorts-lockup-view-model)),
-      ytd-rich-item-renderer:has(:is(yt-shorts-lockup-view-model, ytm-shorts-lockup-view-model)),
-      grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
-      ytm-shorts-lockup-view-model-v2,
-      ytd-shorts-lockup-view-model, yt-shorts-lockup-view-model, ytd-reel-item-renderer,
-      ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-promoted-sparkles-web-renderer,
+  /* Player ads and controls are outside these selectors. */
+  :is(ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-promoted-sparkles-web-renderer,
       ytd-action-companion-ad-renderer, ytd-display-ad-renderer, ytd-promoted-video-renderer,
       ytd-statement-banner-renderer, ytd-banner-promo-renderer, ytd-inline-preview-renderer,
       ytd-video-preview) {
@@ -137,6 +130,27 @@
       #factoids, #view-count, #comment-teaser, #teaser-carousel,
       yt-list-item-view-count-view-model, yt-list-item-like-count-view-model,
       #merch-shelf, #ticket-shelf, #description-inline-expander #info) {
+    display: none !important;
+  }
+}
+
+/* Text-only mode already hides shelves. Disable Shorts also works on its own. */
+@scope (html:is(:not([data-unbait-disabled]), [data-unbait-disable-shorts])) {
+  :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts],
+      ytd-rich-section-renderer:has(:is(yt-shorts-lockup-view-model, ytm-shorts-lockup-view-model)),
+      ytd-rich-item-renderer:has(:is(yt-shorts-lockup-view-model, ytm-shorts-lockup-view-model)),
+      grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+      ytm-shorts-lockup-view-model-v2,
+      ytd-shorts-lockup-view-model, yt-shorts-lockup-view-model, ytd-reel-item-renderer) {
+    display: none !important;
+  }
+}
+
+@scope (html[data-unbait-disable-shorts]) {
+  :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(
+    a:is([href="/shorts"], [href^="/shorts/"], [href^="/shorts?"])
+  ),
+  a:is([href="/shorts"], [href^="/shorts/"], [href^="/shorts?"]) {
     display: none !important;
   }
 }

@@ -22,3 +22,9 @@ After loading the unpacked extension in Chrome, open two YouTube tabs on differe
 ## Watch Later in 0.1.1
 
 The signed-out Watch Later page contained no entries. To exercise the styling in Chromium Headless Shell, the browser harness used live public playlist markup and substituted the Watch Later playlist ID in one row on the playlist page and one row in the watch-page queue. Both rows hid the thumbnail and secondary metadata, retained keyboard focus and the playlist URL, and restored the thumbnail when disabled. Rendered row menu containers retained their display styles. Signed-in Watch Later and actual add, remove and reorder operations remain unverified.
+
+## Disable Shorts in 0.2.0
+
+The popup's **Disable Shorts** switch is off by default. When enabled, it hides Shorts navigation, links and known shelves independently of text-only mode. Visits to YouTube's `/shorts` player paths go to YouTube Home. Regular `/watch` URLs remain available, including any Shorts YouTube serves through that route.
+
+Chromium Headless Shell passed fixture checks for enabling the switch with text-only mode off, hiding Shorts without hiding regular video thumbnails, restoring links when disabled, redirecting direct and in-page Shorts navigation, and operating the popup switch. The harness simulated Chrome Storage and YouTube’s navigation event. Signed-in YouTube and a native Chrome installation remain unverified.
