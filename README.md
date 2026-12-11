@@ -27,3 +27,22 @@ Switch between display modes anytime in the Unbait popup.
 - **Original** restores YouTube’s standard video display.
 
 Choose **Original** to turn off Unbait’s display changes. Turn **Disable Shorts** on or off separately in any display mode.
+
+## Set up in Chrome
+
+1. [Download the repository ZIP](https://github.com/mariamkhalid01/unbait/archive/refs/heads/main.zip) and extract it.
+2. In Chrome 123 or later, open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the extracted `extension` folder. That folder contains `manifest.json`.
+4. Open YouTube or refresh an existing YouTube tab. Open **Unbait** from Chrome’s Extensions menu to choose a display mode or toggle **Disable Shorts**.
+
+## Screenshots
+
+The same YouTube search in Original and Text only modes.
+
+| Original | Text only |
+| --- | --- |
+| ![YouTube search with thumbnails and video details](docs/screenshots/search-before.webp) | ![YouTube search showing video titles only](docs/screenshots/search-after.webp) |
+
+Text-only recommendations on the watch page.
+
+![YouTube watch page with a list of video titles beside the player](docs/screenshots/watch-after.webp)
