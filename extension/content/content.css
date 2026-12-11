@@ -126,11 +126,11 @@
   }
 
   /* Watch page. Scope engagement and recommendation changes away from #player. */
-  ytd-watch-flexy :is(ytd-comments, #comments, ytd-merch-shelf-renderer,
+  ytd-watch-flexy :is(ytd-merch-shelf-renderer,
       ytd-donation-shelf-renderer, ytd-ticket-shelf-renderer, ytd-metadata-row-container-renderer),
   ytd-watch-metadata :is(segmented-like-dislike-button-view-model,
       ytd-segmented-like-dislike-button-renderer, #info-container, #owner-sub-count,
-      #factoids, #view-count, #comment-teaser, #teaser-carousel,
+      #factoids, #view-count,
       yt-list-item-view-count-view-model, yt-list-item-like-count-view-model,
       #merch-shelf, #ticket-shelf, #description-inline-expander #info) {
     display: none !important;
