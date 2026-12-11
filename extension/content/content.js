@@ -3,6 +3,11 @@
   const changedKeys = new Set();
 
   const shortsPath = /^\/shorts(?:\/|$)/;
+  const shortsGuideControl = [
+    'ytd-guide-entry-renderer[title="Shorts" i]',
+    'ytd-mini-guide-entry-renderer[title="Shorts" i]',
+    ':is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) :is([aria-label="Shorts" i], [title="Shorts" i])',
+  ].join(', ');
   let notice;
   let noticeTimer;
 
@@ -11,17 +16,23 @@
       notice = document.createElement('div');
       notice.id = 'unbait-shorts-notice';
       notice.role = 'status';
-      document.body.append(notice);
+      (document.body ?? document.documentElement)?.append(notice);
     }
     notice.textContent = 'Shorts are blocked by Unbait.';
     clearTimeout(noticeTimer);
     noticeTimer = setTimeout(() => notice.remove(), 4000);
   }
 
-  function blockShortsLink(event) {
+  function isShortsUrl(url) {
+    return url.origin === location.origin && shortsPath.test(url.pathname);
+  }
+
+  function blockShortsControl(event) {
     if (!preferences.disableShorts || event.button > 1) return;
-    const link = event.composedPath().find(node => node instanceof HTMLAnchorElement && node.hasAttribute('href'));
-    if (!link || link.origin !== location.origin || !shortsPath.test(link.pathname)) return;
+    const path = event.composedPath();
+    const link = path.find(node => node instanceof HTMLAnchorElement && node.hasAttribute('href'));
+    const guideControl = path.some(node => node instanceof Element && node.matches(shortsGuideControl));
+    if (!guideControl && (!link || !isShortsUrl(link))) return;
 
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -48,8 +59,17 @@
     leaveShorts();
   }
 
-  window.addEventListener('click', blockShortsLink, true);
-  window.addEventListener('auxclick', blockShortsLink, true);
+  window.addEventListener('click', blockShortsControl, true);
+  window.addEventListener('auxclick', blockShortsControl, true);
+
+  // YouTube can navigate programmatically even when the control has no link.
+  window.navigation?.addEventListener('navigate', event => {
+    if (!preferences.disableShorts || !event.cancelable || !isShortsUrl(new URL(event.destination.url))) return;
+    event.preventDefault();
+    showBlockedNotice();
+  });
+
+  // History traversals and direct loads can bypass a cancellable navigation event.
   window.addEventListener('yt-navigate-finish', leaveShorts);
   window.addEventListener('popstate', leaveShorts);
 

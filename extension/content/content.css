@@ -147,6 +147,8 @@
 }
 
 @scope (html[data-unbait-disable-shorts]) {
+  :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer)[title="Shorts" i],
+  :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer) :is([aria-label="Shorts" i], [title="Shorts" i]),
   a:is([href="/shorts"], [href^="/shorts/"], [href^="/shorts?"], [href^="/shorts#"],
        [href="https://www.youtube.com/shorts"], [href^="https://www.youtube.com/shorts/"],
        [href^="https://www.youtube.com/shorts?"], [href^="https://www.youtube.com/shorts#"]) {

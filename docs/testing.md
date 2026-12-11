@@ -34,3 +34,9 @@ Chromium Headless Shell passed fixture checks for enabling the switch with text-
 With **Disable Shorts** enabled, visible Shorts links are dimmed. Activating a link shows “Shorts are blocked by Unbait” on the current page. Direct visits and navigations without a link click still fall back to YouTube Home.
 
 Chromium Headless Shell fixture checks covered pointer, keyboard and middle-click activation, staying on the current URL, restoring link behavior when disabled, direct navigation fallback, and regular video navigation. Chrome Storage was simulated.
+
+## Shorts navigation in 0.2.2
+
+Linkless sidebar controls labeled Shorts now dim and show the block notice. A browser navigation listener cancels cancellable Shorts navigations initiated by YouTube scripts, including history pushes. The existing redirect remains a fallback for uncancellable navigation and direct loads.
+
+Chromium fixture checks covered anchor and linkless controls, a programmatic history push, the toast, and navigation with blocking off. Chrome Storage was simulated.
