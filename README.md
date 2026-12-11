@@ -43,6 +43,5 @@ The same YouTube search in all three display modes.
 | --- | --- | --- |
 | ![YouTube search with thumbnails and video details](docs/screenshots/search-before.webp) | ![YouTube search showing video titles only](docs/screenshots/search-after.webp) | ![YouTube search showing thumbnails and titles without engagement counts](docs/screenshots/search-thumbnails.webp) |
 
-Text-only recommendations on the watch page.
 
 ![YouTube watch page with a list of video titles beside the player](docs/screenshots/watch-after.webp)
