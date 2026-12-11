@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Unbait","version":"0.1.0","description":"A text-only YouTube experience for intentional media consumption.","permissions":["storage"],"action":{"default_popup":"popup/popup.html"},"content_scripts":[{"matches":["https://www.youtube.com/*"],"js":["content/content.js"],"css":["content/content.css"],"run_at":"document_start"}]}
