@@ -37,11 +37,11 @@ Choose **Original** to turn off Unbait’s display changes. Turn **Disable Short
 
 ## Screenshots
 
-The same YouTube search in Original and Text only modes.
+The same YouTube search in all three display modes.
 
-| Original | Text only |
-| --- | --- |
-| ![YouTube search with thumbnails and video details](docs/screenshots/search-before.webp) | ![YouTube search showing video titles only](docs/screenshots/search-after.webp) |
+| Original | Text only | Thumbnails only |
+| --- | --- | --- |
+| ![YouTube search with thumbnails and video details](docs/screenshots/search-before.webp) | ![YouTube search showing video titles only](docs/screenshots/search-after.webp) | ![YouTube search showing only clickable thumbnails](docs/screenshots/search-thumbnails.webp) |
 
 Text-only recommendations on the watch page.
 
