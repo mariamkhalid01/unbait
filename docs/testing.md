@@ -28,3 +28,9 @@ The signed-out Watch Later page contained no entries. To exercise the styling in
 The popup's **Disable Shorts** switch is off by default. When enabled, it hides Shorts navigation, links and known shelves independently of text-only mode. Visits to YouTube's `/shorts` player paths go to YouTube Home. Regular `/watch` URLs remain available, including any Shorts YouTube serves through that route.
 
 Chromium Headless Shell passed fixture checks for enabling the switch with text-only mode off, hiding Shorts without hiding regular video thumbnails, restoring links when disabled, redirecting direct and in-page Shorts navigation, and operating the popup switch. The harness simulated Chrome Storage and YouTube’s navigation event. Signed-in YouTube and a native Chrome installation remain unverified.
+
+## Blocked Shorts feedback in 0.2.1
+
+With **Disable Shorts** enabled, visible Shorts links are dimmed. Activating a link shows “Shorts are blocked by Unbait” on the current page. Direct visits and navigations without a link click still fall back to YouTube Home.
+
+Chromium Headless Shell fixture checks covered pointer, keyboard and middle-click activation, staying on the current URL, restoring link behavior when disabled, direct navigation fallback, and regular video navigation. Chrome Storage was simulated.

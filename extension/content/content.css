@@ -147,10 +147,26 @@
 }
 
 @scope (html[data-unbait-disable-shorts]) {
-  :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(
-    a:is([href="/shorts"], [href^="/shorts/"], [href^="/shorts?"])
-  ),
-  a:is([href="/shorts"], [href^="/shorts/"], [href^="/shorts?"]) {
-    display: none !important;
+  a:is([href="/shorts"], [href^="/shorts/"], [href^="/shorts?"], [href^="/shorts#"],
+       [href="https://www.youtube.com/shorts"], [href^="https://www.youtube.com/shorts/"],
+       [href^="https://www.youtube.com/shorts?"], [href^="https://www.youtube.com/shorts#"]) {
+    opacity: 0.58 !important;
+    cursor: not-allowed !important;
+  }
+
+  #unbait-shorts-notice {
+    position: fixed;
+    z-index: 2147483647;
+    inset: auto 16px 24px auto;
+    box-sizing: border-box;
+    max-width: calc(100vw - 32px);
+    padding: 12px 16px;
+    border: 1px solid #575757;
+    border-radius: 8px;
+    background: #212121;
+    color: #fff;
+    font: 500 14px/1.4 system-ui, sans-serif;
+    box-shadow: 0 2px 12px #0005;
+    pointer-events: none;
   }
 }

@@ -2,8 +2,34 @@
   const preferences = { enabled: true, disableShorts: false };
   const changedKeys = new Set();
 
+  const shortsPath = /^\/shorts(?:\/|$)/;
+  let notice;
+  let noticeTimer;
+
+  function showBlockedNotice() {
+    if (!notice?.isConnected) {
+      notice = document.createElement('div');
+      notice.id = 'unbait-shorts-notice';
+      notice.role = 'status';
+      document.body.append(notice);
+    }
+    notice.textContent = 'Shorts are blocked by Unbait.';
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => notice.remove(), 4000);
+  }
+
+  function blockShortsLink(event) {
+    if (!preferences.disableShorts || event.button > 1) return;
+    const link = event.composedPath().find(node => node instanceof HTMLAnchorElement && node.hasAttribute('href'));
+    if (!link || link.origin !== location.origin || !shortsPath.test(link.pathname)) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    showBlockedNotice();
+  }
+
   function leaveShorts() {
-    if (preferences.disableShorts && /^\/shorts(?:\/|$)/.test(location.pathname)) {
+    if (preferences.disableShorts && shortsPath.test(location.pathname)) {
       location.replace('/');
     }
   }
@@ -18,9 +44,12 @@
       root.toggleAttribute('data-unbait-disabled', !preferences.enabled);
       root.toggleAttribute('data-unbait-disable-shorts', preferences.disableShorts);
     }
+    if (!preferences.disableShorts) notice?.remove();
     leaveShorts();
   }
 
+  window.addEventListener('click', blockShortsLink, true);
+  window.addEventListener('auxclick', blockShortsLink, true);
   window.addEventListener('yt-navigate-finish', leaveShorts);
   window.addEventListener('popstate', leaveShorts);
 
