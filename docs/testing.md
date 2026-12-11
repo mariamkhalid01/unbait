@@ -1,0 +1,20 @@
+# Unbait 0.1.0 testing
+
+Tested on December 11, 2026 using Chrome for Testing 159 Headless Shell and live, signed-out YouTube. The browser harness applied the shipped stylesheet and ran the shipped content and popup scripts with a simulated Chrome Storage API. The screenshots show real YouTube pages and the shipped popup. The before-and-after search screenshots use the same page and viewport.
+
+| Scenario | Result |
+| --- | --- |
+| Search results | Video cards displayed titles only. Thumbnails, descriptions, metadata and the observed Shorts shelf were hidden. The native search box, filters and Shorts navigation remained available. |
+| Infinite scroll and dynamic listings | Scrolling loaded another batch of live search results. New cards inherited the styles. A separately inserted duplicate card also picked up the styles immediately. |
+| Keyboard and single-page navigation | The native title link retained its URL and visible focus. Enter opened the watch page within the same document. |
+| Watch recommendations | The observed modern lockups displayed title links only. The video element remained visible. |
+| Player | Play was clickable and the settings menu opened. Media requests returned `net::ERR_FAILED` in the test environment. Playback advancement, captions, volume, fullscreen and quality changes remain unverified. |
+| Toggle and restoration | Simulated storage events hid and restored live search thumbnails in place. The popup switch responded to Space. Script checks covered initial defaults, a disabled preference, late document root, two simulated tabs and a startup read racing a change event. |
+| Light, dark and window sizes | Verified light search and watch views, readable watch titles with YouTube’s dark theme attribute, and search title layout at 650 and 1,280 CSS pixels. |
+| Home and Subscriptions | Both pages opened and showed the standard signed-out prompts. Populated feeds require a separate signed-in check. |
+| Links, package and errors | Verified native video navigation, popup destinations and the README’s About target. Checked the install ZIP structure and manifest references. The browser harness reported no uncaught page errors or console errors attributable to Unbait. |
+| Native Chrome install, restart and multiple tabs | Pending. Full Chrome failed at startup because the workspace denied its process-singleton socket. Headless Shell rendered YouTube but did not provide the unpacked-extension API. Real Chrome Storage delivery and persistence remain unverified. |
+
+## Installation smoke test
+
+After loading the unpacked extension in Chrome, open two YouTube tabs on different supported pages. Flip the popup switch in one tab, check both tabs update, then restart Chrome and check the setting persists. While signed in, check Home and Subscriptions, scroll for a second batch, and open a video using the keyboard. Play the video and check captions, volume, quality and fullscreen.

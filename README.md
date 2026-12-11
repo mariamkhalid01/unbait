@@ -1,5 +1,7 @@
 # Unbait
 
+<img src="extension/assets/wordmark.png" alt="Unbait" width="220">
+
 A browser extension for digital minimalism and intentional media consumption.
 
 ### How does the removal of visual and social engagement cues from YouTube's interface influence users' video selection decisions?
@@ -10,17 +12,45 @@ Digital platforms expose us to an overwhelming amount of information, much of wh
 
 YouTube presents us with thumbnails, view counts, engagement metrics, recommendations and previews before we even decide what to watch.
 
-Unbait aims to reduce this information by transforming YouTube into a simple, text-based interface where videos are selected based on their titles.
+Unbait turns YouTube video listings into a directory of titles you can choose from at your own pace.
 
-The goal is not to consume less media, but to be more intentional about what we consume.
+## What it does
 
-## Planned features
+- Shows clickable titles in supported YouTube video listings on Home, Search, Subscriptions and the watch page.
+- Hides thumbnails, hover previews, listing metadata, Shorts shelves and identifiable sponsored placements.
+- Hides comments and engagement counts on the watch page. The YouTube player, search and account controls stay available.
+- Uses YouTube’s light and dark themes and preserves native title links and keyboard navigation.
 
-- Text-only video browsing.
-- No thumbnails or animated previews.
-- No views, likes or popularity indicators.
-- No channel names or profile pictures in video listings.
-- Toggle between the original and minimalist interfaces.
+## Screenshots
+
+Live YouTube in Chromium Headless Shell with the shipped styles applied. See [testing](docs/testing.md) for the browser setup and coverage.
+
+| YouTube search | Unbait enabled |
+| --- | --- |
+| ![YouTube search with thumbnails and metadata](docs/screenshots/search-before.webp) | ![The same YouTube search with title-only video listings](docs/screenshots/search-after.webp) |
+
+![Unbait popup with text-only mode enabled](docs/screenshots/popup.webp)
+
+[Watch page with text-only recommendations](docs/screenshots/watch-after.webp) · [Dark mode](docs/screenshots/watch-dark.webp)
+
+## Installation
+
+1. Download and extract the extension ZIP. If you download the [repository ZIP](https://github.com/mariamkhalid01/unbait/archive/refs/heads/main.zip), use its `extension/` directory.
+2. In Chrome 123 or newer, open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the folder containing `manifest.json`.
+4. Visit `https://www.youtube.com/`. Refresh YouTube tabs that were already open when you installed Unbait.
+
+## Usage
+
+Unbait is enabled on first use. Open it from Chrome’s Extensions menu and switch **Text-only mode** off to restore YouTube immediately. The setting applies to all YouTube tabs in the current Chrome profile and persists across restarts.
+
+## Technical overview
+
+Unbait uses Manifest V3, vanilla JavaScript and CSS. Chrome injects the stylesheet at document start. The stylesheet transforms recognized YouTube renderers, including listings added during navigation or scrolling. A single attribute on the document root controls whether the rules apply. A short-lived observer handles root availability at startup. The content script listens for storage changes to update each tab in place.
+
+## Privacy
+
+Unbait stores one setting in `chrome.storage.local`. It does not collect or transmit browsing history, video selections or personal information. It has no analytics or backend. Its content script runs on `www.youtube.com`.
 
 ## Research
 
@@ -28,15 +58,11 @@ Alongside the development of Unbait, I am exploring how interface design influen
 
 The research draws on existing literature in human-computer interaction, cognitive psychology, digital nudging and choice architecture.
 
-Research notes and academic references will be documented in the `research/` directory.
+Research notes and academic references will be documented in [research/](research/).
 
 ## Personal experience
 
-I will use Unbait as part of my daily media consumption and document how the experience influences my browsing habits, video selection and interaction with YouTube.
-
-## Installation
-
-Coming soon.
+I will use Unbait as part of my daily media consumption and document how the experience influences my browsing habits, video selection and interaction with YouTube in [experience/](experience/).
 
 ## Share your experience
 
@@ -50,13 +76,17 @@ Article coming soon.
 
 ## Limitations
 
-Unbait changes the presentation of content, not YouTube's recommendation algorithm. Video titles may still contain persuasive language or clickbait.
+- Unbait changes how existing recommendations are presented. Video titles can still contain clickbait.
+- YouTube experiments with markup. An unfamiliar listing or ad placement may still show extra information. Playlists, channel cards, watch-page descriptions and in-player ads fall outside the title-only listing rules.
+- Native screen-reader labels may still announce duration on some title links.
+- When mode is already disabled, the page may briefly use the title-only styling while Chrome reads the saved preference.
+- The extension targets desktop YouTube at `www.youtube.com`. Mobile YouTube and embedded players are outside this release’s scope.
 
 Personal observations and voluntary user feedback are exploratory and do not constitute a controlled scientific study.
 
 ## Project status
 
-In development. The extension currently contains starter scaffolding, not a working MVP.
+Version 0.1.0. See the [verification results and limitations](docs/testing.md).
 
 ## License
 
