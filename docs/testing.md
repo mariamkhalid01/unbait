@@ -40,3 +40,7 @@ Chromium Headless Shell fixture checks covered pointer, keyboard and middle-clic
 Linkless sidebar controls labeled Shorts now dim and show the block notice. A browser navigation listener cancels cancellable Shorts navigations initiated by YouTube scripts, including history pushes. The existing redirect remains a fallback for uncancellable navigation and direct loads.
 
 Chromium fixture checks covered anchor and linkless controls, a programmatic history push, the toast, and navigation with blocking off. Chrome Storage was simulated.
+
+## Thumbnails-only display in 0.3.0
+
+The popup offers **Text only**, **Thumbnails only**, and **Original**. Existing text-only and original preferences retain their meaning. **Disable Shorts** is still independent. Thumbnails-only mode keeps video thumbnail links visible in supported listings and hides titles, metadata, and duration overlays. Watch-page engagement stays hidden in both simplified modes.

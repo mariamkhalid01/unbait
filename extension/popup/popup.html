@@ -10,12 +10,16 @@
 <body>
   <header>
     <h1><img src="../assets/wordmark.png" width="158" height="45" alt="Unbait"></h1>
-    <p>Choose by title.</p>
+    <p>Choose what you see.</p>
   </header>
   <main>
     <label class="setting">
-      Text-only mode
-      <input type="checkbox" role="switch" id="enabled" disabled>
+      Video display
+      <select id="displayMode" disabled>
+        <option value="text">Text only</option>
+        <option value="thumbnails">Thumbnails only</option>
+        <option value="original">Original</option>
+      </select>
     </label>
     <label class="setting">
       Disable Shorts

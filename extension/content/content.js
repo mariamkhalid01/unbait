@@ -1,5 +1,5 @@
 (() => {
-  const preferences = { enabled: true, disableShorts: false };
+  const preferences = { enabled: true, thumbnailOnly: false, disableShorts: false };
   const changedKeys = new Set();
 
   const shortsPath = /^\/shorts(?:\/|$)/;
@@ -52,7 +52,8 @@
     const root = document.documentElement;
     if (root) {
       rootObserver.disconnect();
-      root.toggleAttribute('data-unbait-disabled', !preferences.enabled);
+      root.toggleAttribute('data-unbait-disabled', !preferences.enabled || preferences.thumbnailOnly);
+      root.toggleAttribute('data-unbait-thumbnails', preferences.thumbnailOnly);
       root.toggleAttribute('data-unbait-disable-shorts', preferences.disableShorts);
     }
     if (!preferences.disableShorts) notice?.remove();

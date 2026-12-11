@@ -1,13 +1,14 @@
-const defaults = { enabled: true, disableShorts: false };
-const changedKeys = new Set();
+const defaults = { enabled: true, thumbnailOnly: false, disableShorts: false };
 const saved = { ...defaults };
-const toggles = Object.fromEntries(Object.keys(defaults).map(key => [key, document.getElementById(key)]));
+const changedKeys = new Set();
+const displayMode = document.querySelector('#displayMode');
+const disableShorts = document.querySelector('#disableShorts');
 const status = document.querySelector('#status');
 document.querySelector('#version').textContent = chrome.runtime.getManifest().version;
 
-function render(key, value) {
-  saved[key] = value;
-  toggles[key].checked = value;
+function render() {
+  displayMode.value = saved.thumbnailOnly ? 'thumbnails' : saved.enabled ? 'text' : 'original';
+  disableShorts.checked = saved.disableShorts;
 }
 
 function showError(message) {
@@ -17,32 +18,38 @@ function showError(message) {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
-  for (const key of Object.keys(toggles)) {
+  for (const key of Object.keys(defaults)) {
     if (!changes[key]) continue;
     changedKeys.add(key);
-    render(key, changes[key].newValue ?? defaults[key]);
+    saved[key] = changes[key].newValue ?? defaults[key];
   }
+  render();
 });
 
 chrome.storage.local.get(defaults).then(preferences => {
-  for (const [key, toggle] of Object.entries(toggles)) {
-    if (!changedKeys.has(key)) render(key, preferences[key]);
-    toggle.disabled = false;
+  for (const key of Object.keys(defaults)) {
+    if (!changedKeys.has(key)) saved[key] = preferences[key];
   }
+  render();
+  displayMode.disabled = false;
+  disableShorts.disabled = false;
 }).catch(() => showError('Could not read your preferences. Reopen the popup to retry.'));
 
-for (const [key, toggle] of Object.entries(toggles)) {
-  toggle.addEventListener('change', async () => {
-    status.hidden = true;
-    toggle.disabled = true;
-    const checked = toggle.checked;
-    try {
-      await chrome.storage.local.set({ [key]: checked });
-    } catch {
-      render(key, saved[key]);
-      showError('Could not save your preference. Try again.');
-    } finally {
-      toggle.disabled = false;
-    }
-  });
+async function save(control, preferences) {
+  status.hidden = true;
+  control.disabled = true;
+  try {
+    await chrome.storage.local.set(preferences);
+  } catch {
+    render();
+    showError('Could not save your preference. Try again.');
+  } finally {
+    control.disabled = false;
+  }
 }
+
+displayMode.addEventListener('change', () => save(displayMode, {
+  enabled: displayMode.value === 'text',
+  thumbnailOnly: displayMode.value === 'thumbnails',
+}));
+disableShorts.addEventListener('change', () => save(disableShorts, { disableShorts: disableShorts.checked }));

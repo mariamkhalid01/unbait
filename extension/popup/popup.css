@@ -24,6 +24,17 @@ main { padding: 0 20px; }
   cursor: pointer;
 }
 
+select {
+  max-width: 145px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: inherit;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+}
+
 input {
   appearance: none;
   display: grid;

@@ -114,6 +114,9 @@
     }
   }
 
+}
+
+@scope (html:is(:not([data-unbait-disabled]), [data-unbait-thumbnails])) {
   /* Player ads and controls are outside these selectors. */
   :is(ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-promoted-sparkles-web-renderer,
       ytd-action-companion-ad-renderer, ytd-display-ad-renderer, ytd-promoted-video-renderer,
@@ -135,7 +138,7 @@
 }
 
 /* Text-only mode already hides shelves. Disable Shorts also works on its own. */
-@scope (html:is(:not([data-unbait-disabled]), [data-unbait-disable-shorts])) {
+@scope (html:is(:not([data-unbait-disabled]), [data-unbait-disable-shorts], [data-unbait-thumbnails])) {
   :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts],
       ytd-rich-section-renderer:has(:is(yt-shorts-lockup-view-model, ytm-shorts-lockup-view-model)),
       ytd-rich-item-renderer:has(:is(yt-shorts-lockup-view-model, ytm-shorts-lockup-view-model)),
@@ -170,5 +173,49 @@
     font: 500 14px/1.4 system-ui, sans-serif;
     box-shadow: 0 2px 12px #0005;
     pointer-events: none;
+  }
+}
+
+@scope (html[data-unbait-thumbnails]) {
+  :is(ytd-rich-grid-media, ytd-video-renderer, ytd-grid-video-renderer,
+      ytd-compact-video-renderer, ytd-playlist-video-renderer,
+      yt-lockup-view-model:has(a[href*="/watch?"])):has(
+        :is(ytd-thumbnail a[href], a.ytLockupViewModelContentImage,
+            a.yt-lockup-view-model__content-image)) {
+    /* Retain the native title link for keyboard and assistive technology. */
+    position: relative;
+
+    :is(#meta, #details, .text-wrapper, .yt-lockup-view-model__metadata,
+        .ytLockupViewModelMetadata) {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      clip-path: inset(50%);
+    }
+
+    :is(#menu, #buttons, #channel-info, ytd-video-meta-block, ytd-channel-name,
+        #avatar-container, #avatar-link, #expandable-metadata, #description,
+        #description-text, #metadata-line, #byline, #video-info, #badges,
+        yt-content-metadata-view-model, yt-avatar-view-model, yt-decorated-avatar-view-model,
+        .ytLockupMetadataViewModelMenuButton, .yt-lockup-metadata-view-model__menu-button,
+        ytd-thumbnail-overlay-time-status-renderer, ytd-thumbnail-overlay-now-playing-renderer,
+        ytd-thumbnail-overlay-resume-playback-renderer, ytd-thumbnail-overlay-toggle-button-renderer,
+        yt-thumbnail-bottom-overlay-view-model, yt-thumbnail-overlay-badge-view-model,
+        yt-thumbnail-hover-overlay-view-model, yt-thumbnail-overlay-progress-bar-view-model,
+        yt-thumbnail-hover-overlay-toggle-actions-view-model) {
+      display: none !important;
+    }
+
+    &:has(a:focus-visible) {
+      outline: 2px solid var(--yt-spec-call-to-action, Highlight);
+      outline-offset: 2px;
+    }
+  }
+
+  ytd-playlist-panel-video-renderer:has(#thumbnail-container img) {
+    :is(#meta, #menu, ytd-thumbnail-overlay-time-status-renderer) {
+      display: none !important;
+    }
   }
 }
