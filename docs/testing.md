@@ -44,3 +44,7 @@ Chromium fixture checks covered anchor and linkless controls, a programmatic his
 ## Thumbnails-only display in 0.3.0
 
 The popup offers **Text only**, **Thumbnails only**, and **Original**. Existing text-only and original preferences retain their meaning. **Disable Shorts** is still independent. Thumbnails-only mode keeps video thumbnail links visible in supported listings and hides titles, metadata, and duration overlays. Watch-page engagement stays hidden in both simplified modes.
+
+## Thumbnails & titles in 0.3.1
+
+The previous **Thumbnails only** mode now keeps video titles visible alongside thumbnails. It uses the same saved mode preference and continues to hide engagement counts and secondary metadata.

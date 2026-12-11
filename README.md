@@ -23,7 +23,7 @@ That's why I built Unbait. I want to reduce the amount of information I'm expose
 Switch between display modes anytime in the Unbait popup.
 
 - **Text only** shows video titles without thumbnails or engagement counts.
-- **Thumbnails only** shows clickable thumbnails and hides titles and engagement counts.
+- **Thumbnails & titles** shows clickable thumbnails and video titles while hiding views, likes, and other metadata.
 - **Original** restores YouTube’s standard video display.
 
 Choose **Original** to turn off Unbait’s display changes. Turn **Disable Shorts** on or off separately in any display mode.
@@ -39,9 +39,9 @@ Choose **Original** to turn off Unbait’s display changes. Turn **Disable Short
 
 The same YouTube search in all three display modes.
 
-| Original | Text only | Thumbnails only |
+| Original | Text only | Thumbnails & titles |
 | --- | --- | --- |
-| ![YouTube search with thumbnails and video details](docs/screenshots/search-before.webp) | ![YouTube search showing video titles only](docs/screenshots/search-after.webp) | ![YouTube search showing only clickable thumbnails](docs/screenshots/search-thumbnails.webp) |
+| ![YouTube search with thumbnails and video details](docs/screenshots/search-before.webp) | ![YouTube search showing video titles only](docs/screenshots/search-after.webp) | ![YouTube search showing thumbnails and titles without engagement counts](docs/screenshots/search-thumbnails.webp) |
 
 Text-only recommendations on the watch page.
 

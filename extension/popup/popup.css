@@ -8,7 +8,7 @@
   color: light-dark(#191919, #f7f3ef);
 }
 
-body { width: 288px; margin: 0; }
+body { width: 310px; margin: 0; }
 header { background: #060606; color: #f7f3ef; padding: 18px 20px; }
 h1, p { margin: 0; }
 h1 img { display: block; margin-left: -5px; }
@@ -25,7 +25,7 @@ main { padding: 0 20px; }
 }
 
 select {
-  max-width: 145px;
+  max-width: 175px;
   padding: 5px;
   border: 1px solid var(--line);
   border-radius: 5px;
