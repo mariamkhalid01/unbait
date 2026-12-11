@@ -31,7 +31,7 @@ Live YouTube in Chromium Headless Shell with the shipped styles applied. See [te
 
 ![Unbait popup with text-only mode enabled](docs/screenshots/popup.webp)
 
-[Watch page with text-only recommendations](docs/screenshots/watch-after.webp) · [Dark mode](docs/screenshots/watch-dark.webp)
+[Watch page with text-only recommendations]· [Dark mode]
 
 ## Installation
 
