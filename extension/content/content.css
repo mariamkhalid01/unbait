@@ -1,1 +1,99 @@
-/* TODO: implement scoped minimalist styles. */
+/* Each rule is gated by the preference on <html>. The browser applies these
+   selectors to new renderers on scroll and SPA navigation without rescans. */
+@scope (html:not([data-unbait-disabled])) {
+  /* Home and subscriptions. Keep structural wrappers and continuation items. */
+  ytd-rich-grid-renderer {
+    --ytd-rich-grid-items-per-row: 1 !important;
+    --ytd-rich-grid-posts-per-row: 1 !important;
+    --ytd-rich-grid-item-max-width: 100% !important;
+  }
+
+  ytd-rich-grid-row,
+  ytd-rich-grid-row > #contents {
+    display: contents !important;
+  }
+
+  ytd-rich-item-renderer:has(:is(ytd-rich-grid-media, yt-lockup-view-model a[href*="/watch?"])) {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Modern lockups and legacy video cards used by search, feeds and Up next. */
+  :is(ytd-rich-grid-media, ytd-video-renderer, ytd-grid-video-renderer,
+      ytd-compact-video-renderer, yt-lockup-view-model:has(a[href*="/watch?"])) {
+    :is(ytd-thumbnail, yt-thumbnail-view-model, a.yt-lockup-view-model__content-image,
+        #avatar-container, #avatar-link, #channel-info, ytd-channel-name,
+        #metadata-line, #description-text, #description, .metadata-snippet-container,
+        yt-content-metadata-view-model, yt-avatar-view-model, .yt-lockup-metadata-view-model__avatar,
+        yt-badge-view-model, ytd-badge-supported-renderer, #badges, #menu,
+        .yt-lockup-metadata-view-model__menu-button, #buttons, #inline-preview-player,
+        #mouseover-overlay, #interaction, #additional-metadata-line,
+        .yt-lockup-metadata-view-model__metadata, ytd-video-meta-block > #metadata) {
+      display: none !important;
+    }
+
+    :is(#dismissible, #details, .text-wrapper, .yt-lockup-view-model__metadata,
+        yt-lockup-metadata-view-model, .yt-lockup-metadata-view-model__text-container) {
+      width: 100%;
+      min-width: 0;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    :is(a#video-title, a#video-title-link, a.yt-lockup-metadata-view-model__title,
+        a:has(> #video-title)) {
+      display: block !important;
+      box-sizing: border-box;
+      max-width: 100%;
+      padding: 10px 12px;
+      color: var(--yt-spec-text-primary, CanvasText) !important;
+      text-decoration: underline !important;
+      text-decoration-thickness: from-font;
+      text-underline-offset: 0.19em;
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.45;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+      -webkit-line-clamp: unset !important;
+    }
+
+    :is(#video-title, .yt-core-attributed-string) {
+      -webkit-line-clamp: unset !important;
+      white-space: normal !important;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--yt-spec-call-to-action, Highlight);
+      outline-offset: -2px;
+    }
+  }
+
+  :is(ytd-rich-grid-media, ytd-video-renderer, ytd-grid-video-renderer,
+      ytd-compact-video-renderer, yt-lockup-view-model:has(a[href*="/watch?"])) {
+    margin-block: 0 !important;
+  }
+
+  /* Shelves, previews and identifiable ad placements. Player ads and controls
+     are outside these selectors. */
+  :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts],
+      ytd-rich-section-renderer:has(yt-shorts-lockup-view-model),
+      ytd-rich-item-renderer:has(yt-shorts-lockup-view-model),
+      ytd-shorts-lockup-view-model, yt-shorts-lockup-view-model, ytd-reel-item-renderer,
+      ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-promoted-sparkles-web-renderer,
+      ytd-action-companion-ad-renderer, ytd-display-ad-renderer, ytd-promoted-video-renderer,
+      ytd-statement-banner-renderer, ytd-banner-promo-renderer, ytd-inline-preview-renderer,
+      ytd-video-preview) {
+    display: none !important;
+  }
+
+  /* Watch page. Scope engagement and recommendation changes away from #player. */
+  ytd-watch-flexy :is(ytd-comments, #comments, ytd-merch-shelf-renderer,
+      ytd-donation-shelf-renderer, ytd-ticket-shelf-renderer, ytd-metadata-row-container-renderer),
+  ytd-watch-metadata :is(#actions, #info-container, #owner-sub-count,
+      #factoids, #view-count, #description-inline-expander #info) {
+    display: none !important;
+  }
+}
