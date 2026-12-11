@@ -1,6 +1,9 @@
 /* Each rule is gated by the preference on <html>. The browser applies these
    selectors to new renderers on scroll and SPA navigation without rescans. */
 @scope (html:not([data-unbait-disabled])) {
+  :scope { --unbait-title-color: #171717; }
+  :scope[dark] { --unbait-title-color: #f1f1f1; }
+
   /* Home and subscriptions. Keep structural wrappers and continuation items. */
   ytd-rich-grid-renderer {
     --ytd-rich-grid-items-per-row: 1 !important;
@@ -23,19 +26,24 @@
   /* Modern lockups and legacy video cards used by search, feeds and Up next. */
   :is(ytd-rich-grid-media, ytd-video-renderer, ytd-grid-video-renderer,
       ytd-compact-video-renderer, yt-lockup-view-model:has(a[href*="/watch?"])) {
-    :is(ytd-thumbnail, yt-thumbnail-view-model, a.yt-lockup-view-model__content-image,
+    :is(ytd-thumbnail, yt-thumbnail-view-model, a:is(.yt-lockup-view-model__content-image, .ytLockupViewModelContentImage),
         #avatar-container, #avatar-link, #channel-info, ytd-channel-name,
         #metadata-line, #description-text, #description, .metadata-snippet-container,
-        yt-content-metadata-view-model, yt-avatar-view-model, .yt-lockup-metadata-view-model__avatar,
+        .metadata-snippet-container-one-line, #expandable-metadata,
+        yt-content-metadata-view-model, yt-avatar-view-model, yt-decorated-avatar-view-model,
+        .yt-lockup-metadata-view-model__avatar, .ytLockupMetadataViewModelAvatar,
         yt-badge-view-model, ytd-badge-supported-renderer, #badges, #menu,
-        .yt-lockup-metadata-view-model__menu-button, #buttons, #inline-preview-player,
+        .yt-lockup-metadata-view-model__menu-button, .ytLockupMetadataViewModelMenuButton,
+        .yt-lockup-metadata-view-model__metadata, .ytLockupMetadataViewModelMetadata, #buttons, #inline-preview-player,
         #mouseover-overlay, #interaction, #additional-metadata-line,
-        .yt-lockup-metadata-view-model__metadata, ytd-video-meta-block > #metadata) {
+        ytd-video-meta-block, yt-touch-feedback-shape) {
       display: none !important;
     }
 
-    :is(#dismissible, #details, .text-wrapper, .yt-lockup-view-model__metadata,
-        yt-lockup-metadata-view-model, .yt-lockup-metadata-view-model__text-container) {
+    :is(#dismissible, #details, .text-wrapper, .yt-lockup-view-model__metadata, .ytLockupViewModelMetadata,
+        .ytLockupViewModelHost,
+        yt-lockup-metadata-view-model, .yt-lockup-metadata-view-model__text-container,
+        .ytLockupMetadataViewModelTextContainer) {
       width: 100%;
       min-width: 0;
       margin: 0 !important;
@@ -43,12 +51,13 @@
     }
 
     :is(a#video-title, a#video-title-link, a.yt-lockup-metadata-view-model__title,
+        a.ytLockupMetadataViewModelTitle,
         a:has(> #video-title)) {
       display: block !important;
       box-sizing: border-box;
       max-width: 100%;
       padding: 10px 12px;
-      color: var(--yt-spec-text-primary, CanvasText) !important;
+      color: var(--unbait-title-color, CanvasText) !important;
       text-decoration: underline !important;
       text-decoration-thickness: from-font;
       text-underline-offset: 0.19em;
@@ -79,8 +88,10 @@
   /* Shelves, previews and identifiable ad placements. Player ads and controls
      are outside these selectors. */
   :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts],
-      ytd-rich-section-renderer:has(yt-shorts-lockup-view-model),
-      ytd-rich-item-renderer:has(yt-shorts-lockup-view-model),
+      ytd-rich-section-renderer:has(:is(yt-shorts-lockup-view-model, ytm-shorts-lockup-view-model)),
+      ytd-rich-item-renderer:has(:is(yt-shorts-lockup-view-model, ytm-shorts-lockup-view-model)),
+      grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+      ytm-shorts-lockup-view-model-v2,
       ytd-shorts-lockup-view-model, yt-shorts-lockup-view-model, ytd-reel-item-renderer,
       ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-promoted-sparkles-web-renderer,
       ytd-action-companion-ad-renderer, ytd-display-ad-renderer, ytd-promoted-video-renderer,
@@ -92,8 +103,11 @@
   /* Watch page. Scope engagement and recommendation changes away from #player. */
   ytd-watch-flexy :is(ytd-comments, #comments, ytd-merch-shelf-renderer,
       ytd-donation-shelf-renderer, ytd-ticket-shelf-renderer, ytd-metadata-row-container-renderer),
-  ytd-watch-metadata :is(#actions, #info-container, #owner-sub-count,
-      #factoids, #view-count, #description-inline-expander #info) {
+  ytd-watch-metadata :is(segmented-like-dislike-button-view-model,
+      ytd-segmented-like-dislike-button-renderer, #info-container, #owner-sub-count,
+      #factoids, #view-count, #comment-teaser, #teaser-carousel,
+      yt-list-item-view-count-view-model, yt-list-item-like-count-view-model,
+      #merch-shelf, #ticket-shelf, #description-inline-expander #info) {
     display: none !important;
   }
 }
